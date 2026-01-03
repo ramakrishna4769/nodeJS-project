@@ -1,0 +1,71 @@
+####
+### HOME ROUTE
+GET http://localhost:3000/
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VybmFtZSI6InZlbmtleSIsImlhdCI6MTc2NzM0MTU3NH0.UrK3wGlFFVxpGvEIL7DkufZe45kFcMNRtdBRkYORCco
+
+### REGISTER USER
+POST http://localhost:3000/users/
+Content-Type: application/json
+
+{
+  "username": "tejaswini",
+  "name": "manvithaa",
+  "password": "manvi@4208",
+  "gender": "F",
+  "location": "Pattabhipuram"
+}
+
+
+### LOGIN USER (GET JWT TOKEN)
+POST http://localhost:3000/login
+Content-Type: application/json
+
+{
+  "username": "venkey",
+  "password": "vvit@769"
+}
+
+
+### GET ALL BOOKS (JWT REQUIRED)
+GET http://localhost:3000/books/
+Authorization: Bearer YOUR_JWT_TOKEN_HERE
+
+
+### ADD BOOK
+POST http://localhost:3000/books/
+Content-Type: application/json
+
+{
+  "title": "Ethereum for Beginners",
+  "authorId": 2,
+  "rating": 4.6,
+  "ratingCount": 150,
+  "reviewCount": 60,
+  "description": "Simple explanation of Ethereum blockchain",
+  "pages": 280,
+  "dateOfPublication": "2024-06-15",
+  "editionLanguage": "English",
+  "price": 599,
+  "onlineStores": "Amazon,Flipkart"
+}
+
+### UPDATE BOOK
+PUT http://localhost:3000/books/1/
+Content-Type: application/json
+
+{
+  "title": "Ethereum Advanced",
+  "authorId": 2,
+  "rating": 4.9,
+  "ratingCount": 300,
+  "reviewCount": 120,
+  "description": "Deep dive into Ethereum",
+  "pages": 350,
+  "dateOfPublication": "2025-01-10",
+  "editionLanguage": "English",
+  "price": 799,
+  "onlineStores": "Amazon"
+}
+### DELETE BOOK
+DELETE http://localhost:3000/books/1/
+
